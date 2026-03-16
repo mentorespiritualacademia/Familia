@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Puzzle: El Diseño Original vs La Distorsión&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--god-gold: #FFD700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--holy-blue: #1e3a8a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--error-red: #ef4444;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-color: #f1f5f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--success-green: #22c55e;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Segoe UI', sans-serif; background: var(--bg-color); display: flex; flex-direction: column; align-items: center; padding: 20px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>header { text-align: center; margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { color: var(--holy-blue); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#stats { display: flex; gap: 20px; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem; align-items: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#timer { background: white; padding: 8px 20px; border-radius: 20px; border: 2px solid var(--holy-blue); min-width: 120px; text-align: center; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#btn-reset {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--holy-blue); color: white; border: none; padding: 10px 20px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#btn-reset:hover { background: #1e40af; transform: scale(1.05); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#main-container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; max-width: 1200px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Tablero */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#board {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: grid; grid-template-columns: repeat(2, 210px); grid-template-rows: repeat(3, 130px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 15px; background: #cbd5e1; padding: 20px; border-radius: 15px; border: 5px solid var(--holy-blue);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.slot {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 210px; height: 130px; background: rgba(255,255,255,0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px; display: flex; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center; font-size: 0.8rem; color: #64748b; border: 2px dashed #94a3b8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Piezas */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#pieces-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 440px; display: flex; flex-wrap: wrap; gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px; background: white; border-radius: 15px; box-shadow: 0 10px 15px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.piece {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 190px; height: 100px; padding: 10px; cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 8px; display: flex; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center; font-weight: bold; font-size: 0.85rem; transition: 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0,0,0,0.1); box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.design { background: var(--god-gold); color: #422006; border: 2px solid #b45309; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.distortion { background: #475569; color: white; border: 2px solid #1e293b; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.piece[draggable="false"] { opacity: 1; cursor: default; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Panel de Versículos */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#bible-panel {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 320px; background: #fff; border-left: 6px solid var(--god-gold);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#bible-content { font-style: italic; color: #334155; margin-top: 15px; line-height: 1.6; font-size: 1rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.verse-ref { display: block; margin-top: 12px; font-weight: bold; color: var(--holy-blue); border-top: 1px solid #eee; pt: 5px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#message { margin-top: 20px; font-weight: bold; font-size: 1.1rem; min-height: 30px; text-align: center; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-6px);} 75% {transform: translateX(6px);} }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;El Diseño vs. La Distorsión&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Arrastra las verdades de Dios al tablero. Ignora las mentiras del mundo.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="stats"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="timer"&gt;Tiempo: 00:00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="progress"&gt;Piezas: 0/6&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="btn-reset"&gt;Reiniciar Juego&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="main-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="board"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p1"&gt;Identidad Sagrada&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p2"&gt;Origen Divino&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p3"&gt;Misión Familiar&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p4"&gt;Autoridad Delegada&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p5"&gt;Propósito Eterno&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="slot" data-ref="p6"&gt;Cobertura Espiritual&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="pieces-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="bible-panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;📖 Revelación Bíblica&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="bible-content"&gt;Coloca una pieza del diseño para revelar el fundamento de la Palabra...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let seconds = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerInterval = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let correctCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const boardSlots = document.querySelectorAll('.slot');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('pieces-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageDiv = document.getElementById('message');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bibleContent = document.getElementById('bible-content');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timerDisplay = document.getElementById('timer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const progressDisplay = document.getElementById('progress');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const resetBtn = document.getElementById('btn-reset');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Datos de las piezas</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const piezasData = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p1', type: 'design', text: 'Varón y Hembra los creó', verse: 'Y creó Dios al hombre a su imagen... varón y hembra los creó.', ref: 'Génesis 1:27' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p2', type: 'design', text: 'Creados a Imagen de Dios', verse: 'Entonces Jehová Dios formó al hombre del polvo de la tierra, y sopló en su nariz aliento de vida.', ref: 'Génesis 2:7' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p3', type: 'design', text: 'Fructificad y Multiplicaos', verse: 'Y los bendijo Dios, y les dijo: Fructificad y multiplicaos; llenad la tierra.', ref: 'Génesis 1:28a' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p4', type: 'design', text: 'Sojuzgad y Señoread', verse: '...y sojuzgadla, y señoread en los peces del mar, en las aves de los cielos.', ref: 'Génesis 1:28b' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p5', type: 'design', text: 'Manifestar Su Gloria', verse: 'Para que todos vean y conozcan... que la mano de Jehová hace esto.', ref: 'Isaías 41:20' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'p6', type: 'design', text: 'Tres Paternidades', verse: 'Por esto dejará el hombre a su padre y a su madre, y se unirá a su mujer.', ref: 'Efesios 5:31' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 't1', type: 'distortion', text: 'Divorcio como norma' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 't2', type: 'distortion', text: 'Modelos sin dualidad' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 't3', type: 'distortion', text: 'Paternidad sin compromiso' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ id: 't4', type: 'distortion', text: 'Valores Seculares' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reiniciar variables</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerInterval = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>seconds = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>correctCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerDisplay.innerText = "Tiempo: 00:00";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>progressDisplay.innerText = "Piezas: 0/6";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageDiv.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bibleContent.innerHTML = "Coloca una pieza del diseño para revelar el fundamento de la Palabra...";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Limpiar tablero</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boardSlots.forEach(slot =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>slot.innerHTML = slot.getAttribute('data-ref') === 'p1' ? 'Identidad Sagrada' :<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>slot.getAttribute('data-ref') === 'p2' ? 'Origen Divino' :</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>slot.getAttribute('data-ref') === 'p3' ? 'Misión Familiar' :</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>slot.getAttribute('data-ref') === 'p4' ? 'Autoridad Delegada' :</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>slot.getAttribute('data-ref') === 'p5' ? 'Propósito Eterno' : 'Cobertura Espiritual';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>slot.style.border = "2px dashed #94a3b8";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Mezclar y crear piezas</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shuffled = [...piezasData].sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shuffled.forEach(data =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.id = data.id;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.className = `piece ${data.type}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.draggable = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.innerText = data.text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(data.type === 'design') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.dataset.verse = data.verse;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>div.dataset.ref = data.ref;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>div.addEventListener('dragstart', handleDragStart);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleDragStart(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!timerInterval) startTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.dataTransfer.setData('text', e.target.id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>seconds++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let mins = Math.floor(seconds / 60);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let secs = seconds % 60;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timerDisplay.innerText = `Tiempo: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>boardSlots.forEach(slot =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>slot.addEventListener('dragover', (e) =&gt; e.preventDefault());</p>
+<p class="p1"><span class="Apple-converted-space">            </span>slot.addEventListener('drop', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const id = e.dataTransfer.getData('text');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const piece = document.getElementById(id);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (piece.classList.contains('distortion')) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>messageDiv.innerHTML = `&lt;span style="color:var(--error-red)"&gt;❌ La distorsión no tiene lugar en el diseño de Dios.&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>piece.style.animation = "shake 0.4s";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; piece.style.animation = "", 400);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (slot.dataset.ref === id) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>slot.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>slot.appendChild(piece);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>slot.style.border = "2px solid var(--success-green)";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>piece.setAttribute('draggable', 'false');</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bibleContent.innerHTML = `"${piece.dataset.verse}" &lt;span class="verse-ref"&gt;${piece.dataset.ref}&lt;/span&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>correctCount++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>progressDisplay.innerText = `Piezas: ${correctCount}/6`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>messageDiv.innerHTML = `&lt;span style="color:var(--success-green)"&gt;✅ Verdad establecida.&lt;/span&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (correctCount === 6) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>messageDiv.innerHTML = `&lt;span style="font-size:1.4rem"&gt;🎉 ¡Excelente! Diseño Restaurado.&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>messageDiv.innerHTML = `&lt;span style="color:#b45309"&gt;⚠️ Esa es una verdad, pero busca su lugar correcto.&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetBtn.addEventListener('click', initGame);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Iniciar al cargar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>initGame();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
